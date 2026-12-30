@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Abhay Genuche | AI & Full-Stack Developer</title>
+
+  <meta name="description" content="Portfolio of Abhay Genuche — AI/ML and Full-Stack Developer, Electronics and Communication graduate, and IEEE-published researcher." />
+  <meta name="theme-color" content="#060608" />
+
+  <meta property="og:title" content="Abhay Genuche | Developer Portfolio" />
+  <meta property="og:description" content="Explore my projects, skills, experience, and research." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#060608',
+            card: '#111216',
+            pill: '#1d1e24',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --cursor-x: -100px;
+      --cursor-y: -100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      background: #060608;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.3);
+      color: white;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.07), transparent 30%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.08), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.05), transparent 35%);
+    }
+
+    /* Custom cursor */
+    .cursor-ring,
+    .cursor-dot {
+      display: none;
+    }
+
+    @media (pointer: fine) {
+      body,
+      a,
+      button,
+      input,
+      textarea {
+        cursor: none;
+      }
+
+      .cursor-ring {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(167, 139, 250, 0.7);
+        background: rgba(167, 139, 250, 0.05);
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(
+          calc(var(--cursor-x) - 18px),
+          calc(var(--cursor-y) - 18px)
+        );
+        transition:
+          width 0.2s ease,
+          height 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .cursor-dot {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #c084fc;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(
+          calc(var(--cursor-x) - 3.5px),
+          calc(var(--cursor-y) - 3.5px)
+        );
+      }
+
+      body.cursor-hover .cursor-ring {
+        width: 52px;
+        height: 52px;
+        border-color: #34d399;
+        background: rgba(52, 211, 153, 0.08);
+      }
+    }
+
+    /* Bento cards */
+    .bento-card {
+      background: linear-gradient(
+        145deg,
+        rgba(22, 23, 30, 0.96),
+        rgba(12, 13, 17, 0.98)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 55px -28px rgba(0, 0, 0, 0.9);
+    }
+
+    .certification-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.5rem 1.75rem;
+      background: linear-gradient(
+        145deg,
+        rgba(22, 23, 30, 0.96),
+        rgba(12, 13, 17, 0.98)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .certification-card:hover {
+      border-color: rgba(167, 139, 250, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .contact-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-gradient {
+      background: linear-gradient(90deg, #34d399, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-social:hover {
+      border-color: rgba(192, 132, 252, 0.45);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Section spacing */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 88px;
+    }
+
+    section[id] {
+      scroll-margin-top: 110px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navigation */
+    .nav-link {
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    /* Typewriter */
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: #34d399;
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Skill bars */
+    .skill-track {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-cyan { background: linear-gradient(90deg, #06b6d4, #38bdf8); }
+    .bar-emerald { background: linear-gradient(90deg, #10b981, #34d399); }
+    .bar-fuchsia { background: linear-gradient(90deg, #d946ef, #ec4899); }
+    .bar-orange { background: linear-gradient(90deg, #f97316, #fb7185); }
+    .bar-violet { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
+    .bar-amber { background: linear-gradient(90deg, #f59e0b, #eab308); }
+    .bar-sky { background: linear-gradient(90deg, #0ea5e9, #3b82f6); }
+
+    /* Project visual previews */
+    .project-preview {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Form */
+    input,
+    textarea {
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(192, 132, 252, 0.8);
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      main {
+        gap: 64px;
+      }
+
+      .bento-card,
+      .certification-card {
+        border-radius: 20px;
+      }
+
+      .project-preview {
+        height: 185px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  <video autoplay loop muted playsinline src="gif.mp4" class="fixed inset-0 -z-10 h-full w-full object-cover opacity-35 pointer-events-none"></video>
+
+  <!-- Custom cursor -->
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-4 z-50 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto rounded-full bg-[#121318]/90 backdrop-blur-xl border border-white/10 px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="text-xs font-bold tracking-wider text-zinc-400 uppercase">AG</span>
+        <span class="font-display font-bold text-sm sm:text-base text-white">Abhay Genuche</span>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-1 text-xs font-medium text-zinc-400">
+        <a href="#home" class="nav-link px-3 py-2 rounded-full">Home</a>
+        <a href="#what-i-do" class="nav-link px-3 py-2 rounded-full">What I Do</a>
+        <a href="#experience" class="nav-link px-3 py-2 rounded-full">Experience</a>
+        <a href="#projects" class="nav-link px-3 py-2 rounded-full">Projects</a>
+        <a href="#research" class="nav-link px-3 py-2 rounded-full">Research</a>
+        <a href="#skills" class="nav-link px-3 py-2 rounded-full">Skills</a>
+        <a href="#education" class="nav-link px-3 py-2 rounded-full">Education</a>
+        <a href="#achievements" class="nav-link px-3 py-2 rounded-full">Achievements</a>
+        <a href="#certifications" class="nav-link px-3 py-2 rounded-full">Certifications</a>
+        <a href="#contact" class="nav-link px-3 py-2 rounded-full">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="Resume.pdf"
+          download
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition-colors"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Resume
+        </a>
+
+        <button
+          id="menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="xl:hidden p-2 rounded-full text-zinc-300 hover:bg-white/10"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobile-menu"
+      class="hidden xl:hidden max-w-6xl mx-auto mt-2 rounded-3xl bg-[#121318]/95 backdrop-blur-xl border border-white/10 p-4 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm text-zinc-300"
+    >
+      <a href="#home" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Home</a>
+      <a href="#what-i-do" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">What I Do</a>
+      <a href="#experience" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Experience</a>
+      <a href="#projects" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Projects</a>
+      <a href="#research" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Research</a>
+      <a href="#skills" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Skills</a>
+      <a href="#education" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Education</a>
+      <a href="#achievements" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Achievements</a>
+      <a href="#certifications" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Certifications</a>
+      <a href="#contact" class="mobile-link px-3 py-2 rounded-xl bg-white text-zinc-950 font-semibold text-center">Contact</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-28">
+
+    <!-- HERO -->
+    <section id="home" class="space-y-6 reveal visible">
+
+      <div class="grid lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Introduction -->
+        <div class="lg:col-span-7 bento-card p-7 sm:p-10 flex flex-col justify-center">
+
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 w-fit mb-7">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-xs text-emerald-300 font-medium">Available for opportunities</span>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 font-semibold mb-4">
+            HELLO, I'M
+          </p>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Abhay
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-300 to-blue-400">
+              Genuche
+            </span>
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-medium text-zinc-300 mt-5 min-h-[36px]">
+            <span id="typewriter"></span><span class="type-cursor"></span>
+          </p>
+
+          <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mt-6">
+            Electronics and Communication engineer passionate about building intelligent software solutions. I work across full-stack development, applied AI/ML, data workflows, and wireless technology research, turning ideas into practical applications.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-9">
+
+            <a
+              href="#projects"
+              class="px-6 py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors"
+            >
+              View Projects
+            </a>
+
+            <a
+              href="#contact"
+              class="px-6 py-3 rounded-xl bg-pill border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-colors"
+            >
+              Contact Me
+            </a>
+
+            <a
+              href="Resume.pdf"
+              download
+              class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-zinc-200 font-medium text-sm hover:text-white hover:bg-white/10 transition-colors inline-flex items-center gap-2"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Resume
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile image -->
+        <div class="lg:col-span-5 bento-card overflow-hidden relative min-h-[380px] sm:min-h-[480px]">
+
+          <img
+            src="Profile.jpeg"
+            alt="Portrait of Abhay Genuche"
+            class="absolute inset-0 w-full h-full object-cover object-top"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-zinc-500 text-center p-6">
+            <i data-lucide="user-round" class="w-14 h-14 mb-3 opacity-40"></i>
+            <p class="text-sm">Add Profile.jpeg to your project folder</p>
+          </div>
+
+          <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none"></div>
+
+          <div class="absolute bottom-7 left-7 right-7">
+            <p class="font-display text-2xl font-bold text-white">Abhay Genuche</p>
+            <p class="text-sm text-zinc-300 mt-1">Belagavi, Karnataka, India</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bento Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Expertise -->
+        <div class="lg:col-span-6 bento-card p-6 flex flex-col justify-between min-h-[170px]">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+            EXPERTISE
+          </p>
+
+          <p class="font-display text-lg sm:text-xl font-semibold text-white leading-snug mt-5">
+            Generative AI
+            <span class="text-zinc-500 mx-1">•</span>
+            NLP
+            <span class="text-zinc-500 mx-1">•</span>
+            Deep Learning
+            <span class="text-zinc-500 mx-1">•</span>
+            React &amp; Flask
+            <span class="text-zinc-500 mx-1">•</span>
+            PostgreSQL
+            <span class="text-zinc-500 mx-1">•</span>
+            ETL
+          </p>
+        </div>
+
+        <!-- GitHub -->
+        <a
+          href="https://github.com/Abhay895"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Abhay's GitHub profile"
+          class="lg:col-span-2 bento-card p-6 flex flex-col justify-between group min-h-[170px]"
+        >
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+          </div>
+
+          <div class="mt-6">
+            <p class="text-white font-semibold text-sm">GitHub</p>
+            <p class="text-zinc-500 text-xs mt-1">Explore my code</p>
+          </div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/abhaygenuche/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Abhay's LinkedIn profile"
+          class="lg:col-span-2 bento-card p-6 flex flex-col justify-between group min-h-[170px]"
+        >
+          <div class="flex items-start justify-between">
+            <span class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8.01 9.76 8.49 9.24 8.49 8.59C8.48 7.92 8.01 7.42 7.24 7.42C6.48 7.42 6 7.92 6 8.59C6 9.24 6.46 9.76 7.21 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.3C11.33 11.28 11.3 17.34 11.3 17.34H13.51V13.62C13.51 13.42 13.53 13.22 13.59 13.08C13.75 12.68 14.11 12.27 14.72 12.27C15.51 12.27 15.83 12.87 15.83 13.75V17.34H18Z" />
+              </svg>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+          </div>
+
+          <div class="mt-6">
+            <p class="text-white font-semibold text-sm">LinkedIn</p>
+            <p class="text-zinc-500 text-xs mt-1">Let's connect</p>
+          </div>
+        </a>
+
+        <!-- Explore -->
+        <a
+          href="#what-i-do"
+          aria-label="Explore the portfolio"
+          class="lg:col-span-2 bento-card p-5 flex flex-col items-center justify-center text-center group min-h-[170px]"
+        >
+          <div class="w-11 h-11 rounded-full border border-emerald-400/30 bg-emerald-400/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-400 group-hover:text-zinc-950 transition-all">
+            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+          </div>
+          <p class="text-white text-sm font-semibold mt-3">Explore More</p>
+          <p class="text-zinc-500 text-xs mt-1">Discover my work</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section id="what-i-do" class="space-y-7 reveal">
+      <div class="max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">What I Do</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mt-2">
+          Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-300 to-purple-400">Intelligence.</span>
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg mt-3 leading-relaxed">
+          I combine systems engineering with advanced AI to build software that solves complex real-world problems.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Full Stack Engineering -->
+        <article class="bento-card p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">React</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Next.js</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Node.js</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">TypeScript</span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">Full Stack Engineering</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Building scalable, interactive web applications with modern frontend frameworks and robust backend architectures. Focused on performance and user experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end text-zinc-600 font-mono text-xl select-none">&lt;/&gt;</div>
+        </article>
+
+        <!-- AI & Machine Learning -->
+        <article class="bento-card p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">PyTorch</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">TensorFlow</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Computer Vision</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">NLP</span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">AI &amp; Machine Learning</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Developing intelligent systems that perceive, learn, and adapt. Specializing in Deep Learning models, YOLO architectures, and Generative AI pipelines.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end text-zinc-600">
+            <i data-lucide="brain-circuit" class="w-7 h-7"></i>
+          </div>
+        </article>
+
+        <!-- Cloud & DevOps -->
+        <article class="bento-card p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">AWS</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Docker</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Kubernetes</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">CI/CD</span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">Cloud &amp; DevOps</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Architecting reliable, cloud-native infrastructure. ensuring seamless deployment, automated testing, and high availability for production systems.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end text-zinc-600">
+            <i data-lucide="cloud-cog" class="w-7 h-7"></i>
+          </div>
+        </article>
+
+        <!-- Research & R&D -->
+        <article class="bento-card p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Publications</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Prototyping</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/5 border border-white/10 text-zinc-200">Technical Writing</span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">Research &amp; R&amp;D</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Pushing the boundaries of what's possible. Translating theoretical concepts into tangible innovations and peer-reviewed academic contributions.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end text-zinc-600">
+            <i data-lucide="flask-conical" class="w-7 h-7"></i>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="bento-card p-7 sm:p-10 reveal">
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">Experience</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+            Professional Journey
+          </h2>
+        </div>
+
+        <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300">
+          Jan 2026 – May 2026
+        </span>
+      </div>
+
+      <div class="border-l border-purple-400/30 pl-6 ml-2 relative">
+        <span class="absolute w-3 h-3 rounded-full bg-purple-400 -left-[7px] top-1"></span>
+
+        <h3 class="font-display text-xl font-bold text-white">
+          Technical Intern
+        </h3>
+
+        <p class="text-purple-300 text-sm mt-1">
+          Aveenya Solutions Pvt. Ltd.
+        </p>
+
+        <p class="text-zinc-500 text-xs mt-1">
+          Belagavi · January 2026 – May 2026
+        </p>
+
+        <ul class="space-y-3 text-sm text-zinc-400 list-disc list-inside mt-6 leading-relaxed">
+          <li>
+            Worked on software application development, debugging, testing, and performance improvements.
+          </li>
+          <li>
+            Collaborated with cross-functional team members to develop and improve software solutions.
+          </li>
+          <li>
+            Contributed to application workflows and development tasks in a collaborative environment.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="space-y-7 reveal">
+
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">Projects</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Selected Builds
+          </h2>
+          <p class="text-sm text-zinc-500 mt-2">
+            Detailed walkthroughs of the applications and systems I've built, presented one by one.
+          </p>
+        </div>
+
+        <span class="text-xs text-zinc-500">01 — 04</span>
+      </div>
+
+      <div class="flex flex-col gap-7">
+
+        <!-- Project 1 -->
+        <article class="bento-card overflow-hidden grid lg:grid-cols-12 group">
+          <div class="lg:col-span-5 project-preview lg:h-full min-h-[220px] bg-[#0b1322] border-b lg:border-b-0 lg:border-r border-white/5">
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="260" fill="#0b1322"/>
+              <circle cx="300" cy="130" r="120" fill="#38bdf8" opacity=".04"/>
+              <rect x="35" y="42" width="220" height="176" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity=".5"/>
+              <rect x="55" y="64" width="180" height="20" rx="4" fill="#1e293b"/>
+              <rect x="55" y="100" width="110" height="7" rx="3" fill="#38bdf8" opacity=".7"/>
+              <rect x="55" y="118" width="150" height="7" rx="3" fill="#475569"/>
+              <rect x="55" y="136" width="130" height="7" rx="3" fill="#475569"/>
+              <rect x="55" y="168" width="76" height="22" rx="5" fill="#0ea5e9" opacity=".8"/>
+              <path d="M275 130 H325 M314 118 L326 130 L314 142" stroke="#34d399" stroke-width="3" fill="none"/>
+              <rect x="345" y="42" width="220" height="176" rx="12" fill="#080d17" stroke="#34d399" stroke-opacity=".5"/>
+              <text x="367" y="92" fill="#34d399" font-family="monospace" font-size="14">ETL PIPELINE</text>
+              <text x="367" y="124" fill="#e2e8f0" font-family="monospace" font-size="12">Invoice Validated</text>
+              <text x="367" y="150" fill="#94a3b8" font-family="monospace" font-size="11">PostgreSQL</text>
+              <circle cx="539" cy="86" r="7" fill="#34d399"/>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="font-display text-2xl font-bold text-white">
+                  01 · IntelliBill Extractor
+                </h3>
+                <span class="text-xs px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                  Selected in TCS Zeta Innovate Top 200
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base text-zinc-400 mt-4 leading-relaxed">
+                An AI-powered document processing system designed to extract, validate, and structure invoice data through OCR and ETL workflows, storing normalized records reliably in PostgreSQL.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/5">
+              <span class="text-xs sm:text-sm text-zinc-400">Python · JavaScript · ML · PostgreSQL</span>
+
+              <a
+                href="https://intellibill-extractor-kappa.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-purple-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5 transition-colors"
+              >
+                Live Demo <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bento-card overflow-hidden grid lg:grid-cols-12 group">
+          <div class="lg:col-span-5 project-preview lg:h-full min-h-[220px] bg-[#140f26] border-b lg:border-b-0 lg:border-r border-white/5">
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="260" fill="#140f26"/>
+              <rect x="35" y="38" width="530" height="184" rx="14" fill="#1c1633" stroke="#a78bfa" stroke-opacity=".4"/>
+              <rect x="55" y="60" width="150" height="140" rx="9" fill="#292047"/>
+              <rect x="74" y="80" width="108" height="9" rx="4" fill="#a78bfa"/>
+              <rect x="74" y="104" width="98" height="6" rx="3" fill="#6b5b91"/>
+              <rect x="74" y="120" width="108" height="6" rx="3" fill="#6b5b91"/>
+              <rect x="225" y="60" width="150" height="140" rx="9" fill="#292047"/>
+              <text x="246" y="96" fill="#e9d5ff" font-size="13" font-weight="bold">AI NOTES</text>
+              <rect x="246" y="114" width="108" height="6" rx="3" fill="#a78bfa"/>
+              <rect x="246" y="130" width="96" height="6" rx="3" fill="#6b5b91"/>
+              <rect x="395" y="60" width="150" height="140" rx="9" fill="#292047"/>
+              <text x="416" y="96" fill="#c4b5fd" font-size="13" font-weight="bold">QUIZZES</text>
+              <circle cx="430" cy="130" r="10" fill="#8b5cf6"/>
+              <circle cx="430" cy="160" r="10" fill="#8b5cf6" opacity=".6"/>
+              <rect x="452" y="126" width="70" height="7" rx="3" fill="#a78bfa"/>
+              <rect x="452" y="156" width="70" height="7" rx="3" fill="#a78bfa"/>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                02 · Learnova AI Study Assistant
+              </h3>
+
+              <p class="text-sm sm:text-base text-zinc-400 mt-4 leading-relaxed">
+                An AI-powered learning assistant that helps students generate structured study notes, interactive quizzes, and flashcards using language model APIs with responsive background execution.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/5">
+              <span class="text-xs sm:text-sm text-zinc-400">
+                React · Tailwind CSS · PostgreSQL · OpenAI API
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="bento-card overflow-hidden grid lg:grid-cols-12 group">
+          <div class="lg:col-span-5 project-preview lg:h-full min-h-[220px] bg-[#081b19] border-b lg:border-b-0 lg:border-r border-white/5">
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="260" fill="#081b19"/>
+              <rect x="35" y="38" width="530" height="184" rx="12" fill="#0d2623" stroke="#2dd4bf" stroke-opacity=".4"/>
+              <rect x="55" y="60" width="225" height="140" rx="8" fill="#102f2a"/>
+              <rect x="75" y="78" width="185" height="98" rx="5" fill="#164e43"/>
+              <circle cx="170" cy="127" r="28" stroke="#5eead4" stroke-width="2" fill="none"/>
+              <text x="72" y="191" fill="#5eead4" font-family="monospace" font-size="10">CAMERA STREAM 01</text>
+              <rect x="320" y="60" width="225" height="140" rx="8" fill="#102f2a"/>
+              <rect x="340" y="78" width="185" height="98" rx="5" fill="#164e43"/>
+              <circle cx="432" cy="127" r="28" stroke="#5eead4" stroke-width="2" fill="none"/>
+              <text x="356" y="191" fill="#5eead4" font-family="monospace" font-size="10">CAMERA STREAM 02</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                03 · AI Multi-Camera Surveillance
+              </h3>
+
+              <p class="text-sm sm:text-base text-zinc-400 mt-4 leading-relaxed">
+                A computer vision project using YOLO and a Flask-based application to ingest, detect, and manage multiple live camera streams with algorithmic evaluation and REST endpoints.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/5">
+              <span class="text-xs sm:text-sm text-zinc-400">
+                Python · Flask · YOLO · REST API · JavaScript
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="bento-card overflow-hidden grid lg:grid-cols-12 group">
+          <div class="lg:col-span-5 project-preview lg:h-full min-h-[220px] bg-[#200d15] border-b lg:border-b-0 lg:border-r border-white/5">
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="260" fill="#200d15"/>
+              <circle cx="145" cy="130" r="68" fill="#fb7185" fill-opacity=".08" stroke="#fb7185" stroke-opacity=".5"/>
+              <circle cx="145" cy="130" r="45" fill="#fb7185" fill-opacity=".12" stroke="#fb7185" stroke-width="1.5"/>
+              <path d="M125 148 L145 96 L165 148 Z" fill="none" stroke="#fda4af" stroke-width="3"/>
+              <circle cx="145" cy="130" r="8" fill="#fb7185"/>
+              <text x="242" y="118" fill="#ffe4e6" font-family="sans-serif" font-size="24" font-weight="700">LOGOFY</text>
+              <text x="242" y="150" fill="#fda4af" font-family="sans-serif" font-size="14">Prompt to Brand Identity</text>
+              <rect x="242" y="172" width="165" height="4" rx="2" fill="#fb7185" opacity=".6"/>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">
+                04 · Logofy — AI Logo Generator
+              </h3>
+
+              <p class="text-sm sm:text-base text-zinc-400 mt-4 leading-relaxed">
+                A generative AI application that transforms natural-language prompts into logo concepts using AI APIs, Firebase persistence, and a modular React interface.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/5">
+              <span class="text-xs sm:text-sm text-zinc-400">
+                React · Tailwind CSS · Firebase · OpenAI API
+              </span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="bento-card p-7 sm:p-10 reveal">
+
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center text-purple-300">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </span>
+
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">
+            Research &amp; Publication
+          </p>
+          <p class="text-xs text-zinc-500 mt-1">IEEE Xplore · 2026</p>
+        </div>
+      </div>
+
+      <h2 class="font-display text-xl sm:text-2xl font-bold text-white leading-relaxed">
+        Compact 4-Element Rectangular Spiral UWB-MIMO Antenna with Simplified Defected Ground Structure for Wireless Applications
+      </h2>
+
+      <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+        Research publication presented in the 2026 IEEE International Conference on Smart Futuristic Technology (ICSFT).
+      </p>
+
+      <a
+        href="https://ieeexplore.ieee.org/document/11507820"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 hover:text-white mt-6"
+      >
+        Read IEEE Publication
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+      </a>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="space-y-7 reveal">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs uppercase tracking-[0.18em] text-emerald-400 font-semibold">Skills</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
+          Skills &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Technologies</span>
+        </h2>
+        <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+          A comprehensive toolkit for building intelligent, scalable systems—mapped from my resume.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Programming -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">Programming</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="92%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Python</span><span class="text-cyan-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-cyan"></div></div>
+            </div>
+            <div class="skill-row" data-width="84%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">C++ / C</span><span class="text-cyan-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-cyan"></div></div>
+            </div>
+            <div class="skill-row" data-width="80%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">JavaScript</span><span class="text-cyan-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-cyan"></div></div>
+            </div>
+            <div class="skill-row" data-width="86%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">OOP &amp; DSA</span><span class="text-cyan-400 text-xs font-medium">Strong</span></div>
+              <div class="skill-track"><div class="skill-fill bar-cyan"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI & Machine Learning -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center">
+              <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">AI &amp; Machine Learning</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="88%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Generative AI &amp; LLM APIs</span><span class="text-fuchsia-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-fuchsia"></div></div>
+            </div>
+            <div class="skill-row" data-width="85%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">NLP Pipelines</span><span class="text-fuchsia-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-fuchsia"></div></div>
+            </div>
+            <div class="skill-row" data-width="86%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Deep Learning &amp; YOLO</span><span class="text-fuchsia-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-fuchsia"></div></div>
+            </div>
+            <div class="skill-row" data-width="84%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Machine Learning</span><span class="text-fuchsia-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-fuchsia"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web & Data Engineering -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">Web &amp; Data Stack</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="88%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">ReactJS &amp; Tailwind</span><span class="text-orange-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-orange"></div></div>
+            </div>
+            <div class="skill-row" data-width="85%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">PostgreSQL &amp; SQL</span><span class="text-orange-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-orange"></div></div>
+            </div>
+            <div class="skill-row" data-width="82%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">ETL Workflows</span><span class="text-orange-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-orange"></div></div>
+            </div>
+            <div class="skill-row" data-width="80%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Flask &amp; REST APIs</span><span class="text-orange-400 text-xs font-medium">Applied</span></div>
+              <div class="skill-track"><div class="skill-fill bar-orange"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core CS -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">Core Systems</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="84%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Operating Systems</span><span class="text-emerald-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-emerald"></div></div>
+            </div>
+            <div class="skill-row" data-width="82%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Computer Networks</span><span class="text-emerald-400 text-xs font-medium">Certified</span></div>
+              <div class="skill-track"><div class="skill-fill bar-emerald"></div></div>
+            </div>
+            <div class="skill-row" data-width="86%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">DBMS</span><span class="text-emerald-400 text-xs font-medium">Core</span></div>
+              <div class="skill-track"><div class="skill-fill bar-emerald"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data & Analytics (from screenshot) -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">Data &amp; Analytics</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="85%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Pandas / NumPy</span><span class="text-zinc-400 text-xs font-medium">85%</span></div>
+              <div class="skill-track"><div class="skill-fill bar-sky"></div></div>
+            </div>
+            <div class="skill-row" data-width="80%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Data Visualization</span><span class="text-zinc-400 text-xs font-medium">80%</span></div>
+              <div class="skill-track"><div class="skill-fill bar-sky"></div></div>
+            </div>
+            <div class="skill-row" data-width="88%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">OpenCV</span><span class="text-zinc-400 text-xs font-medium">88%</span></div>
+              <div class="skill-track"><div class="skill-fill bar-sky"></div></div>
+            </div>
+            <div class="skill-row" data-width="82%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Kaggle Datasets</span><span class="text-zinc-400 text-xs font-medium">82%</span></div>
+              <div class="skill-track"><div class="skill-fill bar-sky"></div></div>
+            </div>
+            <div class="skill-row" data-width="85%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Model Evaluation</span><span class="text-zinc-400 text-xs font-medium">85%</span></div>
+              <div class="skill-track"><div class="skill-fill bar-sky"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platforms & Tools -->
+        <div class="bento-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">Deployment &amp; Developer Tools</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="skill-row" data-width="90%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Git &amp; GitHub</span><span class="text-violet-400 text-xs font-medium">Daily</span></div>
+              <div class="skill-track"><div class="skill-fill bar-violet"></div></div>
+            </div>
+            <div class="skill-row" data-width="86%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Vercel &amp; Render</span><span class="text-violet-400 text-xs font-medium">Deployed</span></div>
+              <div class="skill-track"><div class="skill-fill bar-violet"></div></div>
+            </div>
+            <div class="skill-row" data-width="88%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">VS Code &amp; Colab</span><span class="text-violet-400 text-xs font-medium">Daily</span></div>
+              <div class="skill-track"><div class="skill-fill bar-violet"></div></div>
+            </div>
+            <div class="skill-row" data-width="78%">
+              <div class="flex justify-between text-sm mb-1.5"><span class="text-zinc-200">Firebase</span><span class="text-amber-400 text-xs font-medium">Integrated</span></div>
+              <div class="skill-track"><div class="skill-fill bar-amber"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION (FULL WIDTH, NO CERTIFICATIONS BESIDE IT) -->
+    <section id="education" class="bento-card p-7 sm:p-10 space-y-6 reveal">
+      <div>
+        <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">Education</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+          Academic Background
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold text-white text-base">B.E. Electronics &amp; Communication</p>
+            <p class="text-zinc-400 mt-0.5">KLE Technological University, Belagavi · 2022–2026</p>
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-purple-500/15 text-purple-300 font-semibold">CGPA 8.37</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold text-white text-base">Pre-University (PCMB)</p>
+            <p class="text-zinc-400 mt-0.5">Raja Lakhamgouda PU College of Science · 2020–2022</p>
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-white/5 text-zinc-200 font-semibold">91.66%</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold text-white text-base">SSLC</p>
+            <p class="text-zinc-400 mt-0.5">Bensons English Medium High School · 2010–2020</p>
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-white/5 text-zinc-200 font-semibold">87.84%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS (1 & 2 SIDE BY SIDE WITH PHOTOS, 3 FULL HORIZONTAL BELOW) -->
+    <section id="achievements" class="space-y-7 reveal">
+      <div>
+        <p class="text-xs uppercase tracking-[0.18em] text-purple-400 font-semibold">Achievements</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Milestones &amp; Recognition
+        </h2>
+        <p class="text-sm text-zinc-500 mt-2">
+          Competitions, coding ranks, and innovation selections in dedicated cards.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Row 1: Box 1 & Box 2 Side by Side -->
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
+
+          <!-- Box 1: IEEE Innovations Fest -->
+          <article class="bento-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-zinc-950 border-b border-white/5 overflow-hidden">
+              <img
+                src="Achievement.jpeg"
+                alt="IEEE Innovations Fest Achievement"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex flex-col items-center justify-center text-zinc-500 text-xs p-6 text-center">
+                <i data-lucide="image" class="w-10 h-10 mb-2 opacity-40"></i>
+                <p>Place <strong>Achievement_2.jpeg</strong> in this folder</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">01 · Competition</span>
+                <h3 class="font-display text-xl font-bold text-white mt-1.5">
+                  IEEE Innovations Fest — 1st Place
+                </h3>
+                <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                  Won 1st place in IEEE Innovations Fest conducted at SIT College of Engineering, Tumkuru.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Box 2: TCS CodeVita -->
+          <article class="bento-card overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-zinc-950 border-b border-white/5 overflow-hidden">
+              <img
+                src="TCS_Codevita.png"
+                alt="TCS CodeVita Season 13 Rank Certificate"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex flex-col items-center justify-center text-zinc-500 text-xs p-6 text-center">
+                <i data-lucide="award" class="w-10 h-10 mb-2 opacity-40"></i>
+                <p>Place <strong>TCS_Codevita.png</strong> in this folder</p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">02 · Competitive Coding</span>
+                <h3 class="font-display text-xl font-bold text-white mt-1.5">
+                  TCS CodeVita Season 13
+                </h3>
+                <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                  Secured Global Rank <strong class="text-white">15092</strong> in TCS CodeVita Season XIII.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Row 2: Box 3 Full Horizontally Below -->
+        <article class="bento-card p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">03 · National Shortlist</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+              Selected in TCS Zeta Innovate Top 200 Projects
+            </h3>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Recognized among the Top 200 projects in TCS Zeta Innovate for <strong>IntelliBill Extractor</strong>, automating invoice extraction, validation, and ETL structuring into PostgreSQL.
+            </p>
+          </div>
+          <span class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <i data-lucide="trophy" class="w-6 h-6"></i>
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="space-y-8 reveal">
+
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">
+          Certifications
+        </p>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
+          Learning Beyond
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300">
+            the Classroom.
+          </span>
+        </h2>
+
+        <p class="text-sm text-zinc-400 mt-3 max-w-2xl">
+          Professional certifications and learning milestones that complement my technical experience.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-5">
+
+        <!-- JNCIA -->
+        <article class="certification-card">
+
+          <div class="w-14 h-14 rounded-2xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-300 shrink-0">
+            <i data-lucide="shield-check" class="w-7 h-7"></i>
+          </div>
+
+          <div class="flex-1">
+            <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">
+              Networking
+            </p>
+
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">
+              Juniper Networks Certified Associate
+            </h3>
+
+            <p class="text-sm text-zinc-400 mt-2">
+              JNCIA-Junos
+            </p>
+          </div>
+
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500"></i>
+        </article>
+
+        <!-- NPTEL -->
+        <article class="certification-card">
+
+          <div class="w-14 h-14 rounded-2xl bg-purple-400/10 border border-purple-400/20 flex items-center justify-center text-purple-300 shrink-0">
+            <i data-lucide="lock-keyhole" class="w-7 h-7"></i>
+          </div>
+
+          <div class="flex-1">
+            <p class="text-xs uppercase tracking-wider text-purple-300 font-semibold">
+              Cyber Security
+            </p>
+
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">
+              NPTEL — Cyber Security and Privacy
+            </h3>
+
+            <p class="text-sm text-zinc-400 mt-2">
+              NPTEL Certification
+            </p>
+          </div>
+
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-500"></i>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="space-y-8 reveal">
+
+      <div class="bento-card p-7 sm:p-10 lg:p-14 relative overflow-hidden">
+
+        <!-- Decorative gradients -->
+        <div class="absolute -top-28 -right-20 w-80 h-80 rounded-full bg-emerald-400/10 blur-[100px] pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-purple-500/10 blur-[100px] pointer-events-none"></div>
+
+        <div class="relative grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Contact introduction -->
+          <div class="lg:col-span-6">
+
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Get in touch
+            </span>
+
+            <h2 class="contact-heading text-white mt-8">
+              Let's create
+              <span class="contact-gradient block">
+                something great.
+              </span>
+            </h2>
+
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mt-6 max-w-lg">
+              Have an interesting idea, an opportunity, or a project in mind?
+              I'd love to connect, exchange ideas, and explore what we can build together.
+            </p>
+
+            <div class="mt-9 space-y-5">
+
+              <a href="mailto:abhaygenuche@gmail.com"
+                 class="flex items-center gap-4 group">
+                <span class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-300 group-hover:bg-purple-400/10 transition-colors">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs text-zinc-500">Email me</p>
+                  <p class="text-sm text-white font-medium group-hover:text-purple-300 transition-colors">
+                    abhaygenuche@gmail.com
+                  </p>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-4">
+                <span class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-300">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs text-zinc-500">Based in</p>
+                  <p class="text-sm text-white font-medium">
+                    Belagavi, Karnataka, India
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Social links -->
+            <div class="flex flex-wrap gap-3 mt-9">
+
+              <a href="https://github.com/Abhay895"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="contact-social flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300 hover:text-white">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                GitHub
+              </a>
+
+              <a href="https://www.linkedin.com/in/abhaygenuche/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="contact-social flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-300 hover:text-white">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8.01 9.76 8.49 9.24 8.49 8.59C8.48 7.92 8.01 7.42 7.24 7.42C6.48 7.42 6 7.92 6 8.59C6 9.24 6.46 9.76 7.21 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.3C11.33 11.28 11.3 17.34 11.3 17.34H13.51V13.62C13.51 13.42 13.53 13.22 13.59 13.08C13.75 12.68 14.11 12.27 14.72 12.27C15.51 12.27 15.83 12.87 15.83 13.75V17.34H18Z" />
+                </svg>
+                LinkedIn
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Message form -->
+          <div class="lg:col-span-6">
+
+            <div class="rounded-3xl bg-black/30 border border-white/10 p-6 sm:p-8">
+
+              <div class="mb-7">
+                <p class="text-xs uppercase tracking-[0.18em] text-emerald-300 font-semibold">
+                  Send a message
+                </p>
+
+                <h3 class="font-display text-2xl font-bold text-white mt-2">
+                  Start a conversation.
+                </h3>
+
+                <p class="text-xs text-zinc-500 mt-2">
+                  Fill in the details and your email application will open with the message prepared.
+                </p>
+              </div>
+
+              <form id="contact-form" class="space-y-4">
+
+                <div>
+                  <label for="name" class="block text-xs text-zinc-400 mb-2">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    placeholder="Enter your name"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500"
+                  >
+                </div>
+
+                <div>
+                  <label for="email" class="block text-xs text-zinc-400 mb-2">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500"
+                  >
+                </div>
+
+                <div>
+                  <label for="subject" class="block text-xs text-zinc-400 mb-2">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    required
+                    placeholder="What would you like to discuss?"
+                    class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500"
+                  >
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs text-zinc-400 mb-2">Message</label>
+                  <textarea
+                    id="message"
+                    rows="4"
+                    required
+                    placeholder="Write your message..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500 resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-zinc-950 font-bold text-sm hover:opacity-90 transition-opacity"
+                >
+                  Let's Connect
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-zinc-500">
+        <p>© <span id="current-year"></span> Abhay Genuche. All rights reserved.</p>
+        <a href="#home" class="flex items-center gap-2 hover:text-emerald-300 transition-colors">
+          Back to top
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Custom cursor
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+      });
+      document.querySelectorAll('a, button, input, textarea, .bento-card, .certification-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Typewriter
+    const roles = ['AI & Full-Stack Developer', 'Generative AI Builder', 'IEEE Published Researcher', 'Problem Solver'];
+    let ri = 0, ci = 0, deleting = false;
+    const typeEl = document.getElementById('typewriter');
+    function typeLoop() {
+      const word = roles[ri];
+      typeEl.textContent = word.slice(0, deleting ? --ci : ++ci);
+      if (!deleting && ci === word.length) {
+        deleting = true;
+        setTimeout(typeLoop, 1700);
+        return;
+      }
+      if (deleting && ci === 0) {
+        deleting = false;
+        ri = (ri + 1) % roles.length;
+      }
+      setTimeout(typeLoop, deleting ? 45 : 85);
+    }
+    typeLoop();
+
+    // Reveal + Skill bar fill
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.skill-row').forEach((row) => {
+            const fill = row.querySelector('.skill-fill');
+            if (fill) fill.style.width = row.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach((s) => {
+        if (window.scrollY >= s.offsetTop - 160) current = s.id;
+      });
+      navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
+    });
+
+    // Mailto contact form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      window.location.href = `mailto:abhaygenuche@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+    });
+  </script>
+</body>
+</html>
